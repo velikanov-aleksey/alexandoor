@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlexanDOOR — монтаж скрытых дверей</title>
+<meta name="description" content="Монтаж межкомнатных и скрытых дверей, стеновых панелей, скрытого плинтуса и подсветки в Самаре и области. Александр и команда.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, точный, как прораб, которому нечего доказывать.
+   IDEA: страница — стена из ореховых панелей со скрытыми дверями; секции разделены швами, у пола горит LED-линия.
+   PICTURE: ночной коридор с подсветкой у пола; сцена «найдите двери», где по швам пробегает свет.
+   COLOUR and TYPE: штукатурка, орех, глубокий орех, шов, тёплый свет. Jost (лёгкий, архитектурный) + Onest.
+   LAYOUT: полноэкранный герой, стена-аккордеон услуг, тёмная полоса для фабрик, спокойная форма. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8e4dd,#1b130d);--paper:light-dark(#f3f0eb,#24190f);--ink:light-dark(#201913,#efe7dc);--mute:light-dark(#6a5d51,#b4a493);
+--walnut:#5b3a26;--deep:#23170f;--seam:#0f0a06;--led:#fff1cf;--glow:rgba(255,236,196,.85);--line:light-dark(#cfc8be,#3a2b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Onest,sans-serif;font-weight:300;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.01em;margin-bottom:22px}
+h3{font-size:22px;font-weight:400}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:500 16px Onest,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn.solid{background:var(--led);color:var(--deep);border-color:var(--led);box-shadow:0 0 28px rgba(255,236,196,.35)}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.solid:hover{background:#fff;color:var(--deep)}
+:focus-visible{outline:2px solid #c98a3a;outline-offset:3px}
+
+/* шапка */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);color:#f3ece2;transition:background .3s,color .3s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:300 24px Jost,sans-serif;text-decoration:none;letter-spacing:-.01em}.logo b{font-weight:500}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}.nav nav a{text-decoration:none;font-size:15px;opacity:.85}.nav nav a:hover{opacity:1}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* герой */
+.hero{position:relative;height:100svh;min-height:560px;background:var(--deep);color:#f6efe4;overflow:hidden;display:grid;align-items:end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,8,.55),rgba(20,13,8,.05) 35%,rgba(20,13,8,.85) 88%)}
+.hero .in{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(64px,12vh,120px);max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(40px,7vw,92px);max-width:13ch;margin-bottom:24px}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#e5d9c8;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ledline{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:var(--led);box-shadow:0 0 18px 4px var(--glow),0 -30px 80px 10px rgba(255,230,180,.18);transform-origin:left;animation:led 1.6s cubic-bezier(.6,0,.2,1) .4s both}
+@keyframes led{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+
+
+@media(min-width:861px){
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;background:radial-gradient(ellipse at 75% 95%,rgba(255,226,170,.16),transparent 55%),var(--deep)}
+.hero::after{display:none}
+.hero .in{grid-column:1;grid-row:1;padding:120px 0 80px max(5vw,16px);margin:0}
+.hero .portal{grid-column:2;grid-row:1;justify-self:center;position:relative;height:min(80vh,760px);aspect-ratio:9/16;margin-top:40px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 3px #120c08,0 40px 90px -30px rgba(0,0,0,.8)}
+.hero .portal video,.hero .portal .poster{opacity:1}
+}
+@media(max-width:860px){.hero .portal{position:absolute;inset:0}}
+/* найдите двери */
+.find{background:var(--paper)}
+.find .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.wall{position:relative;aspect-ratio:535/1280;max-height:86vh;margin-inline:auto;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,18,10,.6)}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.wall path{fill:none;stroke:var(--led);stroke-width:3.5;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow))}
+.find .step{font-size:clamp(20px,2vw,26px);font-family:Jost,sans-serif;font-weight:300;color:var(--mute);transition:color .4s}
+.find .step.on{color:var(--ink)}
+.find .answer{opacity:0;transform:translateY(12px);transition:.6s}.find.done .answer{opacity:1;transform:none}
+
+/* стена услуг */
+.services h2{margin-bottom:12px}.lead{color:var(--mute);margin-bottom:40px}
+.panels{display:flex;gap:3px;height:min(78vh,640px);background:var(--seam);padding:3px;border-radius:4px}
+.panel{position:relative;flex:1;overflow:hidden;color:#f6efe4;transition:flex .7s cubic-bezier(.6,0,.2,1);cursor:pointer;background:var(--walnut);border:0;padding:0;text-align:left;font:inherit}
+.panel video,.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .5s}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(18,11,6,.9))}
+.panel .t{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.panel h3{font-size:clamp(18px,1.6vw,24px);margin-bottom:8px}
+.panel .d{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .4s;font-size:15px;color:#e4d6c3}
+.panel.open{flex:3.2}.panel.open .d{max-height:220px;opacity:1}.panel.open video{opacity:1}
+@media(max-width:760px){.panels{flex-direction:column;height:auto}.panel{min-height:120px}.panel.open{min-height:420px}}
+
+/* кейс */
+.case .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.facts{display:grid;gap:10px;font-size:15px;color:var(--mute)}.facts b{color:var(--ink);font-weight:500}
+.case .body{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.phone{position:sticky;top:96px;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 30px 70px -30px rgba(30,18,10,.7);border:6px solid #15100b}
+.phone video{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font:300 34px/1 Jost,sans-serif;color:var(--walnut)}
+:root[data-theme=dark] .steps li::before{color:#c9a27e}
+.steps p{margin:6px 0 0;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--seam);padding:3px;border-radius:4px;margin-top:32px}
+.shots figure{margin:0;position:relative;aspect-ratio:3/4;overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover}
+.shots figcaption{position:absolute;left:10px;bottom:8px;font-size:13px;color:#f6efe4;text-shadow:0 1px 8px #000}
+@media(max-width:860px){.case .head,.case .body{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;max-width:340px}}
+
+
+/* узел */
+.uzel .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.uzel figure{margin:0;border-radius:4px;overflow:hidden;background:var(--seam)}
+.uzel figure img{width:100%;height:100%;object-fit:cover}
+.uzel .big{aspect-ratio:3/4}
+.uzel .det{aspect-ratio:1160/670;margin:8px 0 24px}
+.uzel .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--seam);padding:3px;border-radius:4px;margin-top:40px}
+.uzel .row figure{aspect-ratio:3/4;border-radius:0;position:relative}
+.uzel .row figcaption{position:absolute;left:10px;bottom:8px;right:8px;font-size:13px;color:#f6efe4;text-shadow:0 1px 8px #000}
+@media(max-width:860px){.uzel .grid{grid-template-columns:minmax(0,1fr)}.uzel .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* кому */
+.aud{background:var(--deep);padding:0 max(5vw,16px) 0}
+.audg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#0f0a06;border-top:1px solid #3d2b1c}
+.ac{display:grid;gap:6px;padding:28px 24px;background:var(--deep);color:#efe5d7;text-decoration:none;transition:background .3s}
+.ac:hover{background:#2e2016}.ac b{font:400 24px Jost,sans-serif;color:#fff3e0}.ac span{font-size:15px;color:#c9b8a2}.ac .k{font-size:13px;color:#c9a27e}
+@media(max-width:760px){.audg{grid-template-columns:minmax(0,1fr)}}
+.tag{font-size:14px;color:var(--walnut);margin:0 0 10px;font-weight:500}
+:root[data-theme=dark] .tag{color:#c9a27e}
+.des .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.des ul{list-style:none;padding:0;margin:0}.des li{padding:18px 0;border-top:1px solid var(--line);color:var(--mute)}.des li b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media(max-width:860px){.des .grid{grid-template-columns:minmax(0,1fr)}}
+/* вход */
+.login-box{max-width:420px;display:grid;gap:14px;background:var(--paper);padding:28px;border-radius:6px;border:1px solid var(--line);margin-top:24px}
+.err{color:#b3261e;font-size:15px;min-height:1.4em}
+#cabin{display:none}body.authed #cabin{display:block}body.authed #gate{display:none}
+/* фабрикам */
+.b2b{background:var(--deep);color:#efe5d7;position:relative}
+.b2b::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--led);box-shadow:0 0 16px 3px var(--glow)}
+.b2b .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.b2b p,.b2b li{color:#d3c3ae}
+.b2b ul{list-style:none;padding:0;margin:0}
+.b2b li{padding:18px 0;border-top:1px solid #3d2b1c}.b2b li b{display:block;color:#fff3e0;font-weight:500;margin-bottom:4px}
+.b2b .btn{margin-top:20px}
+@media(max-width:860px){.b2b .grid,.find .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* клиентам */
+.client .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,96px)}
+form{display:grid;gap:14px;background:var(--paper);padding:28px;border-radius:6px;border:1px solid var(--line)}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px Onest,sans-serif;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;padding:14px;border-radius:6px;background:light-dark(#efe4cf,#3a2a1a);font-size:15px}.ok.show{display:block}
+.trend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.trend li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+@media(max-width:860px){.client .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* faq + подвал */
+details{border-top:1px solid var(--line);padding:18px 0}details summary{cursor:pointer;font:400 20px Jost,sans-serif;list-style:none}
+details summary::after{content:"+";float:right;color:var(--mute)}details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--mute)}
+footer{background:var(--deep);color:#cbb9a3;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer a{color:#fff1dc}
+.small{font-size:13px;color:var(--mute)}
+
+/* кабинет */
+#cab{display:none}body.cab #cab{display:block}body.cab main,body.cab .nav nav,body.cab .aud{display:none}body.cab .nav{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+#cab .band{padding-top:120px;min-height:100vh}
+.cabgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:32px 0}
+.card{padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--paper);text-decoration:none;display:block}
+.card h3{margin-bottom:6px}
+.chk{list-style:none;padding:0}.chk li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.chk input{min-height:auto;width:20px;height:20px}
+
+.rv{opacity:0;transform:translateY(24px)}
+@media(prefers-reduced-motion:reduce){.ledline{animation:none}.panel,.panel .d{transition:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Alexan<b>DOOR</b></a>
+  <nav aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#kejs">Работы</a><a href="#ideya">Заказать</a><a href="#dizajneram">Дизайнерам</a><a href="#fabrikam">Фабрикам</a><a href="#kabinet" class="login">Вход</a></nav>
+  <a class="btn" href="#ideya">Обсудить проект</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="AlexanDOOR">
+  <div class="portal"><img class="poster" src="media/hero.webp" alt=""><video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-hidden="true"></video></div>
+  <div class="in">
+    <h1>Двери, которых не видно на стене</h1>
+    <p>Монтаж межкомнатных и скрытых дверей, арок, стеновых панелей, плинтуса и подсветки в Самаре и области. Ставим по вашему проекту — так, чтобы интерьер выглядел как на фото в каталоге фабрики.</p>
+    <div class="ctas"><a class="btn solid" href="#ideya">Прислать идею или проект</a><a class="btn" href="#kejs">Смотреть объект</a></div>
+  </div>
+  <div class="ledline" aria-hidden="true"></div>
+</section>
+
+
+<section class="aud" aria-label="Кому">
+  <div class="wrap audg">
+    <a class="ac" href="#ideya"><span class="k">Частным клиентам</span><b>Хочу так же у себя</b><span>Пришлите фото или идею из Pinterest — посчитаем и смонтируем.</span></a>
+    <a class="ac" href="#dizajneram"><span class="k">Дизайнерам и студиям</span><b>Исполним ваш проект</b><span>Скрытые двери, панели, плинтус и свет — точно по чертежам.</span></a>
+    <a class="ac" href="#fabrikam"><span class="k">Фабрикам и салонам</span><b>Монтажник в Самаре</b><span>Ставим вашу продукцию так, как задумала фабрика.</span></a>
+  </div>
+</section>
+
+<section class="band find" id="find">
+  <div class="wrap grid">
+    <div class="wall rv">
+      <img src="media/find.webp" alt="Коридор: стена из ореховых панелей с двумя скрытыми дверями и подсветкой у пола" width="535" height="1280">
+      <svg viewBox="0 0 535 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="d1" d="M119 460 L224 416 L235 1092 L137 972 Z"/>
+        <path id="d2" d="M535 278 L330 368 L333 1205 L398 1280"/>
+      </svg>
+    </div>
+    <div>
+      <h2 class="rv">На этой стене две двери</h2>
+      <p class="step on" data-s="0">Сначала видно только панели из ореха.</p>
+      <p class="step" data-s="1">Полотна стоят в одной плоскости со стеной — без наличников и выступов.</p>
+      <p class="step" data-s="2">Остаются только ручки и тонкий ровный шов.</p>
+      <div class="answer"><p>Это и есть наша работа: подогнать каждый лист и каждое полотно так, чтобы стена читалась целиком.</p><a class="btn" href="#uslugi">Что ещё делаем</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band services" id="uslugi">
+  <div class="wrap">
+    <h2 class="rv">Что монтируем</h2>
+    <p class="lead rv">Обычные и скрытые двери, арки, стеновые панели, плинтус, подсветка. Наведите или нажмите на панель.</p>
+    <div class="panels" id="panels"></div>
+  </div>
+</section>
+
+<section class="band case" id="kejs">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Частный дом под Самарой: стена из панелей, две скрытые двери, ТВ-зона и подсветка</h2>
+      <div class="facts rv"><div><b>Материалы</b> — фабрика «Престиж», Новочебоксарск</div><div><b>Что сделали</b> — стеновые панели, двери скрытого монтажа, ТВ-зона со встроенным кронштейном, подсветка у пола, реечные панели с линиями света, двери и плинтус по всему дому</div><div><b>Год</b> — 2026</div></div>
+    </div>
+    <div class="body">
+      <div class="phone rv"><video src="media/promo.mp4" poster="media/promo.webp" controls playsinline preload="none" aria-label="Видео с объекта"></video></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Разметка стены</h3><p>Выставляем уровень и раскладку листов так, чтобы швы панелей совпали с краями дверей.</p></div></li>
+          <li><div><h3>Монтаж панелей</h3><p>Лист за листом, с ровным зазором между панелями.</p></div></li>
+          <li><div><h3>Вырезы под технику</h3><p>Кронштейн телевизора и розетки уходят внутрь панели — снаружи только ровная плоскость.</p></div></li>
+          <li><div><h3>Двери скрытого монтажа</h3><p>Полотна встают заподлицо со стеной — без наличников и выступов.</p></div></li>
+          <li><div><h3>Подсветка</h3><p>Линия света у пола — и стена будто парит.</p></div></li>
+        </ol>
+        <div class="shots">
+          <figure><img src="media/alex_photo.webp" alt="Александр примеряет панель на стене"><figcaption>Примерка панели</figcaption></figure>
+          <figure><img src="media/door_photo.webp" alt="Скрытая дверь в ореховом шпоне с чёрной ручкой"><figcaption>Полотно двери</figcaption></figure>
+          <figure><img src="media/hands_photo.webp" alt="Подгонка панели по месту"><figcaption>Подгонка по месту</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band uzel" id="uzel">
+  <div class="wrap">
+    <h2 class="rv">Узел, по которому видно мастера: плинтус на скрытой двери</h2>
+    <div class="grid">
+      <figure class="big rv"><img src="media/hd_full.webp" alt="Скрытая дверь под покраску с чёрной кромкой, плинтус проходит по низу полотна"></figure>
+      <div>
+        <p class="rv">Обычно на скрытой двери плинтуса нет, и линия у пола обрывается. Здесь плинтус наклеен прямо на полотно и отрезан точно по шву двери: линия идёт через всю стену, а дверь открывается вместе со своим отрезком.</p>
+        <figure class="det rv"><img src="media/hd_detail.webp" alt="Крупно: плинтус на полотне скрытой двери отрезан ровно по шву"></figure>
+        <p class="rv">Так же аккуратно подогнаны все углы плинтуса в доме — внешние и внутренние, у наличников и на колоннах.</p>
+      </div>
+    </div>
+    <div class="row">
+      <figure><img src="media/corner_out.webp" alt="Внешний угол плинтуса"><figcaption>Внешний угол</figcaption></figure>
+      <figure><img src="media/corner_out2.webp" alt="Плинтус вокруг колонны"><figcaption>Колонна</figcaption></figure>
+      <figure><img src="media/corner_in.webp" alt="Плинтус примыкает к наличнику двери"><figcaption>Примыкание к наличнику</figcaption></figure>
+      <figure><img src="media/door_classic.webp" alt="Белая филёнчатая дверь с наличниками"><figcaption>Классические двери</figcaption></figure>
+      <figure><img src="media/arch2.webp" alt="Арка с наличниками рядом с белой дверью"><figcaption>Арка и дверь</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band des" id="dizajneram">
+  <div class="wrap grid">
+    <div>
+      <p class="tag">Для дизайнеров интерьера и ремонтных студий</p>
+      <h2 class="rv">Вы проектируете — мы исполняем без компромиссов</h2>
+      <p class="rv">Берём узлы, на которых обычные бригады «сдаются»: скрытая дверь в панельной стене, плинтус на полотне, ТВ-зона с кронштейном внутри панели, рейки с линиями света. Разбираем узлы по проекту до закупки, монтируем точно по чертежам и отдаём фото и видео для вашего портфолио.</p>
+      <a class="btn solid" href="#kontakty">Обсудить проект</a>
+    </div>
+    <ul class="rv">
+      <li><b>Разбор узлов до закупки</b>Смотрим развёртки и подсказываем, где решение выйдет чище.</li>
+      <li><b>Подбор материалов</b>Знаем, у каких фабрик есть нужные двери и панели.</li>
+      <li><b>Авторский надзор — пожалуйста</b>Работаем по вашему проекту, а не «как привыкли».</li>
+      <li><b>Контент для портфолио</b>Фото и видео объекта после сдачи. Условия для студий — по договорённости.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band b2b" id="fabrikam">
+  <div class="wrap grid">
+    <div>
+      <p class="tag" style="color:#c9a27e">Для фабрик и салонов</p>
+      <h2 class="rv">Фабрикам и салонам: ваш монтажник в Самаре</h2>
+      <p class="rv">Покупатель видит ваш продукт после монтажа. Щель, разнотон или кривой стык он запомнит как недостаток бренда. Мы ставим так, как задумала фабрика, — и показываем это на видео.</p>
+      <a class="btn solid" href="#kontakty">Обсудить партнёрство</a>
+    </div>
+    <ul class="rv">
+      <li><b>Монтаж по вашей инструкции</b>Работаем по стандартам фабрики, готовы пройти обучение.</li>
+      <li><b>Фото и видео каждого объекта</b>Отдаём материалы для ваших соцсетей и салонов.</li>
+      <li><b>Сложные объекты</b>Двери в панельной стене, ТВ-зоны, скрытый плинтус, подсветка — можно продавать комплект, а не одну дверь.</li>
+      <li><b>Официально</b>Договор, чек, гарантия на монтаж.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band client" id="ideya">
+  <div class="wrap grid">
+    <div>
+      <p class="tag">Для частных клиентов</p>
+      <h2 class="rv">Нашли идею в Pinterest? Сделаем так же</h2>
+      <p class="rv">Пришлите картинку или ссылку. Подскажем, у какой фабрики есть такие материалы, посчитаем монтаж и сделаем — от одной двери до целой стены.</p>
+      <ul class="trend rv"><li>Скрытые двери</li><li>Реечные панели</li><li>Бамбуковые панели</li><li>ТВ-зона</li><li>Скрытый плинтус</li><li>Подсветка у пола</li></ul>
+    </div>
+    <form id="lead" novalidate>
+      <label>Как вас зовут<input name="name" autocomplete="name"></label>
+      <label>Телефон или ник в Telegram<input name="contact" required autocomplete="tel"></label>
+      <label>Что хотите<select name="what"><option>Скрытые двери</option><option>Стеновые панели</option><option>Бамбуковые / реечные панели</option><option>ТВ-зона</option><option>Комплексно по проекту</option></select></label>
+      <label>Ссылка на Pinterest или описание<textarea name="idea" placeholder="Например: стена из панелей под орех, дверь в цвет стены"></textarea></label>
+      <button class="btn solid" type="submit">Подготовить заявку</button>
+      <div class="ok" id="ok" role="status"></div>
+      <p class="small">Заявка собирается в текст: скопируйте его и отправьте нам в удобный мессенджер.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2 class="rv" style="margin-bottom:24px">Частые вопросы</h2>
+    <details><summary>Вы продаёте двери и панели?</summary><p>Мы монтируем. Материалы покупаете у фабрики или в салоне — подскажем, где есть то, что вам нужно, и проверим комплектацию до начала работ.</p></details>
+    <details><summary>Можно ли оценить по чертежам или фото?</summary><p>Да. Пришлите проект, развёртки или фото стены — назовём состав работ и предварительную стоимость, точную — после замера.</p></details>
+    <details><summary>Куда выезжаете?</summary><p>Самара, Тольятти и Самарская область. Выезд в соседние регионы — по договорённости.</p></details>
+    <details><summary>Работаете официально?</summary><p>Да, по договору с чеком и гарантией на монтаж.</p></details>
+  </div>
+</section>
+</main>
+
+<section id="cab" aria-label="Кабинет Александра">
+  <div class="band"><div class="wrap">
+    <h2>Кабинет Александра</h2>
+    <div id="gate">
+      <p class="small">Вход для владельца сайта.</p>
+      <form class="login-box" id="loginf" novalidate>
+        <label>Логин<input name="u" autocomplete="username"></label>
+        <label>Пароль<input name="p" type="password" autocomplete="current-password"></label>
+        <button class="btn solid" type="submit">Войти</button>
+        <div class="err" id="lerr" role="alert"></div>
+      </form>
+      <p><a class="btn" href="#top">Вернуться на сайт</a></p>
+    </div>
+    <div id="cabin">
+    <p class="small">Рабочие материалы. <a href="#" id="logout">Выйти</a></p>
+    <div class="cabgrid">
+      <a class="card" href="docs/kp-fabrikam.pdf"><h3>КП для фабрик (PDF)</h3><p class="small">Скачать и приложить к письму фабрике или салону.</p></a>
+      <a class="card" href="docs/kp-dizajneram.pdf"><h3>КП для дизайнеров (PDF)</h3><p class="small">Для дизайн-студий и ремонтных компаний.</p></a>
+      <a class="card" href="media/promo.mp4"><h3>Промо-ролик</h3><p class="small">Скачать для VK, Telegram и показа в салонах.</p></a>
+      <div class="card"><h3>CRM и план</h3><p class="small">Файлы AlexanDOOR_CRM.xlsx и инструкция лежат у вас на компьютере — открываются в Excel и Word.</p></div>
+    </div>
+    <h3>Эта неделя</h3>
+    <ul class="chk" id="chk"></ul>
+    <p><a class="btn" href="#top" id="back">Вернуться на сайт</a></p>
+    </div>
+  </div></div>
+</section>
+
+<footer class="band" id="kontakty">
+  <div class="wrap">
+    <div><div class="logo" style="font-size:30px;color:#fff1dc">Alexan<b>DOOR</b></div><p>Монтаж межкомнатных и скрытых дверей, стеновых панелей и плинтуса.<br>Самара и область.</p></div>
+    <div id="contacts"></div>
+    <div class="small" style="color:#a8957f">© 2026 AlexanDOOR<br><a href="#kabinet">Вход для владельца</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+// Контакты: впишите телефон и Telegram, когда будут готовы
+const CONTACT={phone:'+7 908 129-14-83',telegram:'alexsandr_rotang',vk:'https://vk.ru/alexsan_door'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const c=[];
+if(CONTACT.phone)c.push(`<div>Телефон: <a href="tel:${esc(CONTACT.phone.replace(/\s/g,''))}">${esc(CONTACT.phone)}</a></div>`);
+if(CONTACT.telegram)c.push(`<div>Telegram: <a href="https://t.me/${esc(CONTACT.telegram)}">@${esc(CONTACT.telegram)}</a></div>`);
+c.push(`<div>ВКонтакте: <a href="${esc(CONTACT.vk)}">vk.ru/alexsan_door</a></div>`);
+document.getElementById('contacts').innerHTML=c.join('');
+
+const S=[
+ {t:'Межкомнатные двери',d:'Классические двери с наличниками: ровные зазоры, подгонка коробки и наличников по месту.',v:'door_classic',img:1},
+ {t:'Арки и порталы',d:'Проёмы с наличниками в одном стиле с дверями.',v:'arch',img:1},
+ {t:'Двери скрытого монтажа',d:'Полотно заподлицо со стеной, под покраску или в панелях. Без наличников.',v:'corridor'},
+ {t:'Стеновые панели',d:'Ровные стыки, раскладка под двери и технику, панели до потолка.',v:'seam'},
+ {t:'ТВ-зоны',d:'Кронштейн и розетки уходят в панель — телевизор висит в плоскости стены.',v:'bracket'},
+ {t:'Реечные и бамбуковые панели',d:'Рейки, декоративные панели, линии света между ними.',v:'stripes'},
+ {t:'Скрытый плинтус и подсветка',d:'Тень у пола или линия света — стена будто парит.',v:'floor'}];
+const P=document.getElementById('panels');
+P.innerHTML=S.map((s,i)=>`<button class="panel${i?'':' open'}" aria-expanded="${!i}"><img src="media/${s.v}.webp" alt="">${s.img?'':`<video muted loop playsinline preload="none" data-src="media/${s.v}.mp4"></video>`}<span class="t"><h3>${s.t}</h3><span class="d">${s.d}</span></span></button>`).join('');
+const panels=[...P.children];
+const openP=p=>{panels.forEach(x=>{const on=x===p;x.classList.toggle('open',on);x.setAttribute('aria-expanded',on);const v=x.querySelector('video');if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else v.pause()})};
+panels.forEach(p=>{p.addEventListener('click',()=>openP(p));p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)openP(p)})});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){openP(panels.find(p=>p.classList.contains('open')));o.disconnect()}},{threshold:.3}).observe(P);
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>innerHeight*.8);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// форма: собираем текст заявки
+const F=document.getElementById('lead'),ok=document.getElementById('ok');
+try{const d=JSON.parse(localStorage.getItem('ad_draft')||'{}');for(const k in d)if(F[k])F[k].value=d[k]}catch(e){}
+F.addEventListener('input',()=>{try{localStorage.setItem('ad_draft',JSON.stringify(Object.fromEntries(new FormData(F))))}catch(e){}});
+F.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));
+ if(!d.contact.trim()){ok.textContent='Укажите телефон или Telegram, чтобы мы могли ответить.';ok.classList.add('show');F.contact.focus();return}
+ const txt=`Заявка AlexanDOOR\nИмя: ${d.name||'—'}\nКонтакт: ${d.contact}\nЧто нужно: ${d.what}\nИдея: ${d.idea||'—'}`;
+ let copied=false;try{await navigator.clipboard.writeText(txt);copied=true}catch(err){}
+ ok.innerHTML=(copied?'Текст заявки скопирован. Отправьте его нам: ':'Скопируйте текст и отправьте нам: ')+`<a href="${esc(CONTACT.vk)}">ВКонтакте</a>`+(CONTACT.telegram?` или <a href="https://t.me/${esc(CONTACT.telegram)}">Telegram</a>`:'')+`<pre style="white-space:pre-wrap;margin:10px 0 0;font:14px Onest,sans-serif">${esc(txt)}</pre>`;
+ ok.classList.add('show')});
+
+// кабинет
+const tasks=['Оформить ИП','Отправить КП фабрике «Престиж» и позвонить','Отправить КП пяти дизайн-студиям из CRM','Выложить ролик в VK и Telegram','Завести карточки в Яндекс Картах и 2ГИС','Попросить отзыв у последнего клиента'];
+let done={};try{done=JSON.parse(localStorage.getItem('ad_tasks')||'{}')}catch(e){}
+document.getElementById('chk').innerHTML=tasks.map((t,i)=>`<li><input type="checkbox" id="t${i}" ${done[i]?'checked':''}><label for="t${i}" style="color:var(--ink);font-size:16px">${t}</label></li>`).join('');
+document.getElementById('chk').addEventListener('change',e=>{done[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('ad_tasks',JSON.stringify(done))}catch(err){}});
+
+// вход владельца (простая защита от случайных посетителей)
+const AUTH='6258dc38c20b6643754fee6becd2488dd419f15126650ef805b739170a87f7cc';
+const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const setAuth=v=>{document.body.classList.toggle('authed',v);try{v?sessionStorage.setItem('ad_auth','1'):sessionStorage.removeItem('ad_auth')}catch(e){}};
+try{if(sessionStorage.getItem('ad_auth')==='1')setAuth(true)}catch(e){}
+document.getElementById('loginf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,er=document.getElementById('lerr');
+ let h='';try{h=await sha(f.u.value.trim().toLowerCase()+':'+f.p.value)}catch(x){er.textContent='Браузер не поддерживает вход. Откройте сайт в Chrome или Safari.';return}
+ if(h===AUTH){er.textContent='';f.reset();setAuth(true)}else{er.textContent='Неверный логин или пароль. Проверьте раскладку и регистр.'}});
+document.getElementById('logout').addEventListener('click',e=>{e.preventDefault();setAuth(false)});
+const route=()=>{const cab=location.hash==='#kabinet';document.body.classList.toggle('cab',cab);if(cab)scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+
+// анимации
+const steps=[...document.querySelectorAll('.find .step')],find=document.getElementById('find');
+const paths=[...document.querySelectorAll('.wall path')];
+paths.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=reduce?0:L});
+const setStep=k=>{steps.forEach((s,i)=>s.classList.toggle('on',i<=k));find.classList.toggle('done',k>=2)};
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h==='#kabinet')return;const el=h.length>1&&document.querySelector(h);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-64})}}))}
+ gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#find .wall',start:'top 70%',end:'bottom 45%',scrub:.6,onUpdate:s=>setStep(s.progress<.3?0:s.progress<.75?1:2)}});
+ tl.to('#d1',{strokeDashoffset:0,ease:'none',duration:1}).to('#d2',{strokeDashoffset:0,ease:'none',duration:1},'<.35');
+ gsap.to('.hero .in',{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}else{document.querySelectorAll('.rv').forEach(el=>{el.style.opacity=1;el.style.transform='none'});paths.forEach(p=>p.style.strokeDashoffset=0);setStep(2)}
+}
+</script>
+</body>
+</html>
